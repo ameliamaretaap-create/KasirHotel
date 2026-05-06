@@ -1,0 +1,1097 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HotelKasir Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--card:#111827;--card2:#1f2937;--text:#f1f5f9;--sub:#94a3b8;
+  --primary:#6366f1;--primary2:#4f46e5;--accent:#10b981;--danger:#ef4444;
+  --warn:#f59e0b;--gold:#fbbf24;--border:#1e293b;--input:#0f172a;
+  --shadow:0 8px 32px rgba(99,102,241,.2);
+}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* LOGIN */
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:linear-gradient(135deg,#0a0e1a 0%,#1a1040 50%,#0a0e1a 100%)}
+.login-box{background:var(--card);border-radius:24px;padding:40px 32px;width:100%;max-width:400px;
+  border:1px solid var(--border);box-shadow:0 20px 60px rgba(99,102,241,.3);text-align:center}
+.login-logo{font-size:3.5rem;margin-bottom:8px}
+.login-title{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,#6366f1,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.login-sub{color:var(--sub);font-size:.85rem;margin-top:6px;margin-bottom:28px}
+.login-field{margin-bottom:14px;text-align:left}
+.login-label{font-size:.75rem;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block}
+.login-input{width:100%;padding:12px 16px;background:var(--input);border:2px solid var(--border);
+  border-radius:12px;color:var(--text);font-size:.95rem;outline:none;transition:border-color .2s}
+.login-input:focus{border-color:var(--primary)}
+.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;
+  margin-top:8px;transition:all .2s;letter-spacing:.3px}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(99,102,241,.4)}
+.login-err{color:var(--danger);font-size:.82rem;margin-top:10px;font-weight:600;min-height:20px}
+.login-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.1);
+  border:1px solid rgba(16,185,129,.3);color:var(--accent);padding:6px 14px;border-radius:20px;
+  font-size:.75rem;font-weight:700;margin-bottom:20px}
+
+/* APP */
+#appPage{display:none}
+nav{background:linear-gradient(90deg,#111827,#1e1b4b);padding:0 20px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 20px rgba(0,0,0,.5)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-brand .ico{font-size:1.4rem}
+.nav-brand .name{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#818cf8,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-brand .badge{background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);
+  color:#818cf8;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-user{font-size:.8rem;color:var(--sub)}
+.nav-user span{color:var(--text);font-weight:700}
+.nav-logout{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171;
+  padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:700;transition:all .2s}
+.nav-logout:hover{background:rgba(239,68,68,.3)}
+
+/* TABS */
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);
+  overflow-x:auto;scrollbar-width:none;position:sticky;top:60px;z-index:100}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:14px 18px;border:none;background:none;color:var(--sub);
+  font-size:.82rem;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;
+  transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-badge{background:var(--danger);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:20px;font-weight:800}
+
+/* MAIN */
+main{max-width:700px;margin:0 auto;padding:18px 14px 80px}
+
+/* CARDS */
+.card{background:var(--card);border-radius:16px;border:1px solid var(--border);
+  box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.card-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border)}
+.card-title{font-size:.82rem;font-weight:800;color:var(--sub);text-transform:uppercase;
+  letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.card-body{padding:16px 18px}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border-radius:14px;border:1px solid var(--border);
+  padding:16px;position:relative;overflow:hidden}
+.stat-box::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;
+  border-radius:50%;opacity:.08}
+.stat-box.s1::before{background:#6366f1}
+.stat-box.s2::before{background:#10b981}
+.stat-box.s3::before{background:#f59e0b}
+.stat-box.s4::before{background:#ef4444}
+.stat-ico{font-size:1.5rem;margin-bottom:8px}
+.stat-label{font-size:.7rem;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.stat-val{font-size:1.6rem;font-weight:900;margin-top:4px}
+.stat-sub{font-size:.72rem;color:var(--sub);margin-top:2px}
+.c-purple{color:#818cf8}.c-green{color:var(--accent)}.c-yellow{color:var(--warn)}.c-red{color:var(--danger)}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-label{font-size:.75rem;font-weight:700;color:var(--sub);text-transform:uppercase;
+  letter-spacing:.4px;margin-bottom:6px;display:block}
+.form-input,.form-select,.form-textarea{width:100%;padding:11px 14px;background:var(--input);
+  border:2px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;
+  outline:none;transition:border-color .2s;font-family:inherit}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--primary)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* BUTTONS */
+.btn{padding:11px 20px;border:none;border-radius:10px;font-size:.88rem;font-weight:800;
+  cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-full{width:100%}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(99,102,241,.4)}
+.btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn-success:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(16,185,129,.4)}
+.btn-danger{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-warn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn-sm{padding:6px 12px;font-size:.75rem;border-radius:8px}
+
+/* KAMAR GRID */
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.room-card{border-radius:12px;border:2px solid var(--border);padding:12px;text-align:center;
+  cursor:pointer;transition:all .2s;background:var(--card2)}
+.room-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.room-card.available{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.05)}
+.room-card.occupied{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.05);cursor:default}
+.room-card.dirty{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.05)}
+.room-num{font-size:1.1rem;font-weight:900}
+.room-type{font-size:.65rem;color:var(--sub);margin-top:2px;font-weight:600}
+.room-price{font-size:.72rem;font-weight:700;margin-top:4px}
+.room-status{font-size:.65rem;padding:2px 8px;border-radius:20px;margin-top:6px;font-weight:700;display:inline-block}
+.status-available{background:rgba(16,185,129,.15);color:var(--accent)}
+.status-occupied{background:rgba(239,68,68,.15);color:#f87171}
+.status-dirty{background:rgba(245,158,11,.15);color:var(--warn)}
+
+/* TAMU TABLE */
+.tamu-list{display:flex;flex-direction:column;gap:8px}
+.tamu-item{background:var(--card2);border-radius:12px;padding:14px;border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px}
+.tamu-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+  color:#fff;flex-shrink:0}
+.tamu-info{flex:1;min-width:0}
+.tamu-name{font-weight:800;font-size:.92rem}
+.tamu-detail{font-size:.75rem;color:var(--sub);margin-top:2px}
+.tamu-room{background:rgba(99,102,241,.15);color:#818cf8;font-size:.72rem;font-weight:700;
+  padding:3px 10px;border-radius:20px;white-space:nowrap}
+.tamu-actions{display:flex;gap:6px;flex-shrink:0}
+
+/* TRANSAKSI */
+.trx-item{background:var(--card2);border-radius:12px;padding:14px;border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.trx-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;flex-shrink:0}
+.trx-info{flex:1}
+.trx-name{font-weight:700;font-size:.88rem}
+.trx-date{font-size:.72rem;color:var(--sub);margin-top:2px}
+.trx-amt{font-weight:900;font-size:.95rem;white-space:nowrap}
+
+/* STRUK */
+.struk-wrap{background:#fff;color:#111;border-radius:12px;padding:24px;font-family:'Courier New',monospace;font-size:.82rem;line-height:1.7}
+.struk-wrap.dark-struk{background:var(--card2);color:var(--text)}
+.struk-center{text-align:center}
+.struk-line{border-top:1px dashed #ccc;margin:10px 0}
+.struk-row{display:flex;justify-content:space-between}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;display:none;
+  align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(4px)}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:24px;width:100%;
+  max-width:600px;max-height:92vh;overflow-y:auto;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-title{font-size:1rem;font-weight:900;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{background:var(--border);border:none;color:var(--text);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.9rem}
+
+/* BADGE */
+.badge{font-size:.68rem;padding:2px 8px;border-radius:20px;font-weight:700}
+.badge-green{background:rgba(16,185,129,.15);color:var(--accent)}
+.badge-red{background:rgba(239,68,68,.15);color:#f87171}
+.badge-yellow{background:rgba(245,158,11,.15);color:var(--warn)}
+.badge-purple{background:rgba(99,102,241,.15);color:#818cf8}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--primary);color:#fff;padding:10px 24px;border-radius:20px;
+  font-size:.85rem;font-weight:700;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* EMPTY */
+.empty{text-align:center;padding:32px;color:var(--sub)}
+.empty .ei{font-size:2.5rem;margin-bottom:8px}
+
+/* PAGE VISIBILITY */
+.page{display:none}
+.page.active{display:block}
+
+/* SEARCH */
+.search-bar{position:relative;margin-bottom:14px}
+.search-bar input{padding-left:36px}
+.search-bar::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.85rem;z-index:1}
+
+/* CHECKIN FORM HIGHLIGHT */
+.price-tag{background:linear-gradient(135deg,var(--primary),var(--primary2));border-radius:12px;
+  padding:14px 18px;margin-bottom:14px;display:none}
+.price-tag.show{display:block}
+.price-tag .pt-label{font-size:.75rem;opacity:.8;font-weight:600}
+.price-tag .pt-val{font-size:1.8rem;font-weight:900;color:#fff;margin-top:4px}
+.price-tag .pt-detail{font-size:.78rem;opacity:.8;margin-top:2px}
+
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr 1fr}.room-grid{grid-template-columns:repeat(3,1fr)}.form-row{grid-template-columns:1fr}.form-row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">🏨</div>
+    <div class="login-title">HotelKasir Pro</div>
+    <div class="login-sub">Sistem Kasir Hotel — Akses Terbatas</div>
+    <div class="login-badge">🔒 Khusus Staff Kasir</div>
+    <div class="login-field">
+      <label class="login-label">Username</label>
+      <input class="login-input" type="text" id="loginUser" placeholder="Masukkan username..."/>
+    </div>
+    <div class="login-field">
+      <label class="login-label">Password</label>
+      <input class="login-input" type="password" id="loginPass" placeholder="Masukkan password..."/>
+    </div>
+    <button class="login-btn" id="loginBtn">🔓 Masuk Sistem</button>
+    <div class="login-err" id="loginErr"></div>
+    <div style="margin-top:20px;font-size:.72rem;color:var(--sub)">Demo: kasir1 / hotel123 &nbsp;|&nbsp; kasir2 / hotel456</div>
+  </div>
+</div>
+
+<!-- APP PAGE -->
+<div id="appPage">
+  <nav>
+    <div class="nav-brand">
+      <div class="ico">🏨</div>
+      <div class="name">HotelKasir Pro</div>
+      <div class="badge">KASIR</div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">Login: <span id="navUser"></span></div>
+      <button class="nav-logout" id="logoutBtn">🚪 Keluar</button>
+    </div>
+  </nav>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="tab" data-tab="checkin">🛎️ Check-in</button>
+    <button class="tab" data-tab="checkout">🚪 Check-out</button>
+    <button class="tab" data-tab="kamar">🏠 Kamar</button>
+    <button class="tab" data-tab="tamu">👥 Tamu</button>
+    <button class="tab" data-tab="transaksi">💳 Transaksi</button>
+    <button class="tab" data-tab="layanan">🍽️ Layanan</button>
+  </div>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div style="margin-bottom:14px">
+        <div style="font-size:1rem;font-weight:800;color:var(--text);margin-bottom:2px">Selamat datang 👋</div>
+        <div style="font-size:.8rem;color:var(--sub)" id="ds-tanggal"></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box s1"><div class="stat-label">🏠 Kamar Terisi</div><div class="stat-val c-purple" id="ds-occupied">0</div><div class="stat-sub" id="ds-occ-sub">dari 0 kamar</div></div>
+        <div class="stat-box s2"><div class="stat-label">👥 Tamu Aktif</div><div class="stat-val c-green" id="ds-guests">0</div><div class="stat-sub">menginap</div></div>
+        <div class="stat-box s3"><div class="stat-ico">💰</div><div class="stat-label">Pendapatan Hari Ini</div><div class="stat-val c-yellow" id="ds-income">Rp 0</div><div class="stat-sub">total transaksi</div></div>
+        <div class="stat-box s4"><div class="stat-label">🚪 Check-out</div><div class="stat-val c-red" id="ds-checkout">0</div><div class="stat-sub">hari ini</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🕐 Aktivitas Terbaru</div>
+          <button id="clearActivityBtn" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171;border-radius:8px;padding:5px 12px;font-size:.75rem;font-weight:700;cursor:pointer">🗑️ Hapus</button>
+        </div>
+        <div class="card-body" id="ds-activity"></div>
+      </div>
+    </div>
+
+    <!-- CHECK-IN -->
+    <div class="page" id="page-checkin">
+      <div class="card">
+        <div class="card-head"><div class="card-title">🛎️ Form Check-in Tamu</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Nama Tamu</label><input class="form-input" id="ci-nama" placeholder="Nama lengkap..."/></div>
+            <div class="form-group"><label class="form-label">No. KTP/Identitas</label><input class="form-input" id="ci-ktp" placeholder="NIK / Paspor..."/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">No. HP</label><input class="form-input" id="ci-hp" placeholder="08xx..."/></div>
+            <div class="form-group"><label class="form-label">Jumlah Tamu</label><input class="form-input" type="number" id="ci-jml" value="1" min="1" max="10"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Pilih Kamar</label>
+              <select class="form-select" id="ci-kamar"><option value="">-- Pilih Kamar --</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Metode Bayar</label>
+              <select class="form-select" id="ci-bayar">
+                <option value="Tunai">💵 Tunai</option>
+                <option value="Transfer">🏦 Transfer Bank</option>
+                <option value="Kartu Debit">💳 Kartu Debit</option>
+                <option value="Kartu Kredit">💳 Kartu Kredit</option>
+                <option value="QRIS">📱 QRIS</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Tanggal Check-in</label><input class="form-input" type="date" id="ci-in"/></div>
+            <div class="form-group"><label class="form-label">Tanggal Check-out</label><input class="form-input" type="date" id="ci-out"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Catatan Khusus</label><input class="form-input" id="ci-note" placeholder="Permintaan khusus, alergi, dll..."/></div>
+          <div class="price-tag" id="ci-price-tag">
+            <div class="pt-label">Estimasi Total Biaya</div>
+            <div class="pt-val" id="ci-price-val">Rp 0</div>
+            <div class="pt-detail" id="ci-price-detail"></div>
+          </div>
+          <button class="btn btn-success btn-full" id="ciSaveBtn">✅ Proses Check-in</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK-OUT -->
+    <div class="page" id="page-checkout">
+      <div class="card">
+        <div class="card-head"><div class="card-title">🚪 Proses Check-out</div></div>
+        <div class="card-body">
+          <div class="search-bar"><input class="form-input" id="co-search" placeholder="Cari nama tamu atau nomor kamar..."/></div>
+          <div id="co-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KAMAR -->
+    <div class="page" id="page-kamar">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🏠 Manajemen Kamar</div>
+          <div style="display:flex;gap:6px">
+            <span class="badge badge-green">✅ Tersedia</span>
+            <span class="badge badge-red">🔴 Terisi</span>
+            <span class="badge badge-yellow">🟡 Kotor</span>
+          </div>
+        </div>
+        <div class="card-body"><div class="room-grid" id="roomGrid"></div></div>
+      </div>
+    </div>
+
+    <!-- TAMU -->
+    <div class="page" id="page-tamu">
+      <div class="card">
+        <div class="card-head"><div class="card-title">👥 Daftar Tamu Aktif</div></div>
+        <div class="card-body">
+          <div class="search-bar"><input class="form-input" id="tamu-search" placeholder="Cari nama tamu..."/></div>
+          <div class="tamu-list" id="tamuList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSAKSI -->
+    <div class="page" id="page-transaksi">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">💳 Riwayat Transaksi</div>
+          <button class="btn btn-sm" id="trx-hapus-semua" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171;border-radius:8px;padding:5px 12px;font-size:.75rem;font-weight:700;cursor:pointer">🗑️ Hapus Semua</button>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-primary" id="trx-all">Semua</button>
+            <button class="btn btn-sm btn-outline" id="trx-checkin">Check-in</button>
+            <button class="btn btn-sm btn-outline" id="trx-checkout">Check-out</button>
+            <button class="btn btn-sm btn-outline" id="trx-layanan">Layanan</button>
+          </div>
+          <div id="trxList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAYANAN -->
+    <div class="page" id="page-layanan">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🍽️ Tambah Layanan Tambahan</div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Pilih Tamu</label>
+              <select class="form-select" id="lay-tamu"><option value="">-- Pilih Tamu --</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Jenis Layanan</label>
+              <select class="form-select" id="lay-jenis">
+                <option value="Laundry" data-price="25000">🧺 Laundry - Rp 25.000</option>
+                <option value="Room Service" data-price="50000">🍱 Room Service - Rp 50.000</option>
+                <option value="Sarapan" data-price="35000">🍳 Sarapan - Rp 35.000</option>
+                <option value="Spa" data-price="150000">💆 Spa - Rp 150.000</option>
+                <option value="Parkir" data-price="20000">🚗 Parkir/hari - Rp 20.000</option>
+                <option value="Minibar" data-price="75000">🍹 Minibar - Rp 75.000</option>
+                <option value="Lainnya" data-price="0">📝 Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Jumlah</label><input class="form-input" type="number" id="lay-qty" value="1" min="1"/></div>
+            <div class="form-group"><label class="form-label">Harga Satuan (Rp)</label><input class="form-input" type="number" id="lay-harga" placeholder="0"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">Keterangan</label><input class="form-input" id="lay-ket" placeholder="Detail layanan..."/></div>
+          <button class="btn btn-primary btn-full" id="laySaveBtn">💾 Tambah Layanan</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">📋 Layanan Aktif</div></div>
+        <div class="card-body" id="layananList"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL STRUK -->
+<div class="modal-bg" id="strukModal">
+  <div class="modal">
+    <div class="modal-title">🧾 Struk Pembayaran <button class="modal-close" id="closeStruk">✕</button></div>
+    <div id="strukContent"></div>
+    <div class="btn-row" style="margin-top:16px">
+      <button class="btn btn-primary btn-full" id="printStrukBtn">🖨️ Cetak Struk</button>
+      <button class="btn btn-outline" id="closeStruk2">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL TAMU -->
+<div class="modal-bg" id="tamuModal">
+  <div class="modal">
+    <div class="modal-title">👤 Detail Tamu <button class="modal-close" id="closeTamuModal">✕</button></div>
+    <div id="tamuModalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// HotelKasir Pro - Complete JavaScript Logic
+// ============================================================
+
+const ACCOUNTS = {
+  kasir1: 'hotel123',
+  kasir2: 'hotel456',
+  admin:  'admin123'
+};
+
+const DATA_KEY = 'hotelkasir_data';
+
+const DEFAULT_ROOMS = [
+  {id:'101',type:'Standard',price:200000,status:'available'},
+  {id:'102',type:'Standard',price:200000,status:'available'},
+  {id:'103',type:'Standard',price:200000,status:'available'},
+  {id:'201',type:'Deluxe',  price:350000,status:'available'},
+  {id:'202',type:'Deluxe',  price:350000,status:'available'},
+  {id:'203',type:'Deluxe',  price:350000,status:'available'},
+  {id:'301',type:'Suite',   price:500000,status:'available'},
+  {id:'302',type:'Suite',   price:500000,status:'available'}
+];
+
+// ---- Data helpers ----
+function loadData() {
+  try {
+    const raw = localStorage.getItem(DATA_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { rooms: JSON.parse(JSON.stringify(DEFAULT_ROOMS)), guests: [], transactions: [], services: [], activity: [] };
+}
+
+function saveData(d) {
+  localStorage.setItem(DATA_KEY, JSON.stringify(d));
+}
+
+function getData() { return loadData(); }
+
+// ---- Utility ----
+function fmtRp(n) {
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+function fmtDate(str) {
+  if (!str) return '-';
+  const d = new Date(str);
+  return d.toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric'});
+}
+
+function fmtDateTime(str) {
+  if (!str) return '-';
+  const d = new Date(str);
+  return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}) + ' ' +
+         d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function nightsBetween(a, b) {
+  const ms = new Date(b) - new Date(a);
+  return Math.max(1, Math.round(ms / 86400000));
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+}
+
+function showToast(msg, color) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = color || 'var(--primary)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function addActivity(msg) {
+  const d = getData();
+  d.activity.unshift({ msg, time: new Date().toISOString() });
+  if (d.activity.length > 20) d.activity = d.activity.slice(0, 20);
+  saveData(d);
+}
+
+// ---- Auth ----
+function getSession() { return sessionStorage.getItem('hk_user'); }
+function setSession(u) { sessionStorage.setItem('hk_user', u); }
+function clearSession() { sessionStorage.removeItem('hk_user'); }
+
+document.getElementById('loginBtn').addEventListener('click', doLogin);
+document.getElementById('loginPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+document.getElementById('loginUser').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  if (!u || !p) { err.textContent = '⚠️ Username dan password wajib diisi.'; return; }
+  if (ACCOUNTS[u] && ACCOUNTS[u] === p) {
+    setSession(u);
+    err.textContent = '';
+    showApp(u);
+  } else {
+    err.textContent = '❌ Username atau password salah!';
+    document.getElementById('loginPass').value = '';
+  }
+}
+
+function showApp(user) {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('appPage').style.display = 'block';
+  document.getElementById('navUser').textContent = user;
+  initApp();
+}
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  clearSession();
+  document.getElementById('appPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginErr').textContent = '';
+});
+
+// ---- Tab navigation ----
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.getElementById('page-' + tab).classList.add('active');
+    if (tab === 'dashboard') renderDashboard();
+    if (tab === 'checkin')   renderCheckinForm();
+    if (tab === 'checkout')  renderCheckout();
+    if (tab === 'kamar')     renderKamar();
+    if (tab === 'tamu')      renderTamu();
+    if (tab === 'transaksi') renderTransaksi('all');
+    if (tab === 'layanan')   renderLayanan();
+  });
+});
+
+// ---- Dashboard ----
+function renderDashboard() {
+  const d = getData();
+  const occupied = d.rooms.filter(r => r.status === 'occupied').length;
+  const activeGuests = d.guests.filter(g => g.status === 'active').length;
+  const today = todayStr();
+  const todayIncome = d.transactions
+    .filter(t => t.date && t.date.slice(0,10) === today)
+    .reduce((s, t) => s + (t.amount || 0), 0);
+  const todayCheckouts = d.transactions
+    .filter(t => t.type === 'checkout' && t.date && t.date.slice(0,10) === today).length;
+
+  document.getElementById('ds-occupied').textContent = occupied;
+  document.getElementById('ds-occ-sub').textContent = 'dari ' + d.rooms.length + ' kamar';
+  document.getElementById('ds-guests').textContent = activeGuests;
+  document.getElementById('ds-income').textContent = fmtRp(todayIncome);
+  document.getElementById('ds-checkout').textContent = todayCheckouts;
+  const tgl = document.getElementById('ds-tanggal');
+  if (tgl) tgl.textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  const actEl = document.getElementById('ds-activity');
+  if (!d.activity.length) {
+    actEl.innerHTML = '<div class="empty"><div class="ei">📭</div>Belum ada aktivitas</div>';
+  } else {
+    actEl.innerHTML = d.activity.slice(0,8).map(a =>
+      `<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0"></div>
+        <div style="flex:1"><div style="font-size:.83rem">${a.msg}</div>
+        <div style="font-size:.7rem;color:var(--sub);margin-top:2px">${fmtDateTime(a.time)}</div></div>
+      </div>`
+    ).join('');
+  }
+}
+
+document.getElementById('clearActivityBtn').addEventListener('click', () => {
+  if (!confirm('Hapus semua aktivitas?')) return;
+  const d = getData();
+  d.activity = [];
+  saveData(d);
+  renderDashboard();
+  showToast('🗑️ Aktivitas dihapus', 'var(--danger)');
+});
+
+// ---- Check-in Form ----
+function renderCheckinForm() {
+  const d = getData();
+  const sel = document.getElementById('ci-kamar');
+  sel.innerHTML = '<option value="">-- Pilih Kamar --</option>';
+  d.rooms.filter(r => r.status === 'available').forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r.id;
+    opt.dataset.price = r.price;
+    opt.dataset.type = r.type;
+    opt.textContent = `Kamar ${r.id} - ${r.type} (${fmtRp(r.price)}/malam)`;
+    sel.appendChild(opt);
+  });
+
+  // Set default dates
+  const today = todayStr();
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('ci-in').value = today;
+  document.getElementById('ci-out').value = tomorrow.toISOString().slice(0,10);
+  updatePriceTag();
+}
+
+function updatePriceTag() {
+  const sel = document.getElementById('ci-kamar');
+  const opt = sel.options[sel.selectedIndex];
+  const inDate = document.getElementById('ci-in').value;
+  const outDate = document.getElementById('ci-out').value;
+  const tag = document.getElementById('ci-price-tag');
+  if (!opt || !opt.dataset.price || !inDate || !outDate) { tag.classList.remove('show'); return; }
+  const nights = nightsBetween(inDate, outDate);
+  const total = nights * parseInt(opt.dataset.price);
+  document.getElementById('ci-price-val').textContent = fmtRp(total);
+  document.getElementById('ci-price-detail').textContent = `${nights} malam · ${fmtRp(opt.dataset.price)} (${opt.dataset.type})`;
+  tag.classList.add('show');
+}
+
+document.getElementById('ci-kamar').addEventListener('change', updatePriceTag);
+document.getElementById('ci-in').addEventListener('change', updatePriceTag);
+document.getElementById('ci-out').addEventListener('change', updatePriceTag);
+
+document.getElementById('ciSaveBtn').addEventListener('click', () => {
+  const nama = document.getElementById('ci-nama').value.trim();
+  const ktp  = document.getElementById('ci-ktp').value.trim();
+  const hp   = document.getElementById('ci-hp').value.trim();
+  const jml  = parseInt(document.getElementById('ci-jml').value) || 1;
+  const kamarId = document.getElementById('ci-kamar').value;
+  const bayar = document.getElementById('ci-bayar').value;
+  const inDate = document.getElementById('ci-in').value;
+  const outDate = document.getElementById('ci-out').value;
+  const note = document.getElementById('ci-note').value.trim();
+
+  if (!nama) { showToast('⚠️ Nama tamu wajib diisi!', 'var(--danger)'); return; }
+  if (!kamarId) { showToast('⚠️ Pilih kamar terlebih dahulu!', 'var(--danger)'); return; }
+  if (!inDate || !outDate) { showToast('⚠️ Tanggal check-in/out wajib diisi!', 'var(--danger)'); return; }
+  if (new Date(outDate) <= new Date(inDate)) { showToast('⚠️ Tanggal check-out harus setelah check-in!', 'var(--danger)'); return; }
+
+  const d = getData();
+  const room = d.rooms.find(r => r.id === kamarId);
+  if (!room || room.status !== 'available') { showToast('⚠️ Kamar tidak tersedia!', 'var(--danger)'); return; }
+
+  const nights = nightsBetween(inDate, outDate);
+  const total = nights * room.price;
+  const guestId = uid();
+
+  const guest = { id: guestId, nama, ktp, hp, jml, kamarId, bayar, inDate, outDate, note, nights, total, status: 'active', checkinTime: new Date().toISOString() };
+  d.guests.push(guest);
+  room.status = 'occupied';
+  room.guestId = guestId;
+
+  d.transactions.push({ id: uid(), type: 'checkin', guestId, guestName: nama, kamarId, amount: total, bayar, date: new Date().toISOString(), desc: `Check-in Kamar ${kamarId} - ${nights} malam` });
+
+  addActivity(`✅ Check-in: ${nama} · Kamar ${kamarId} (${nights} malam)`);
+  saveData(d);
+  showToast('✅ Check-in berhasil!', 'var(--accent)');
+
+  // Reset form
+  document.getElementById('ci-nama').value = '';
+  document.getElementById('ci-ktp').value = '';
+  document.getElementById('ci-hp').value = '';
+  document.getElementById('ci-jml').value = '1';
+  document.getElementById('ci-note').value = '';
+  document.getElementById('ci-price-tag').classList.remove('show');
+  renderCheckinForm();
+});
+
+// ---- Check-out ----
+function renderCheckout(filter) {
+  const d = getData();
+  const q = (document.getElementById('co-search').value || '').toLowerCase();
+  let guests = d.guests.filter(g => g.status === 'active');
+  if (q) guests = guests.filter(g => g.nama.toLowerCase().includes(q) || g.kamarId.includes(q));
+  const el = document.getElementById('co-list');
+  if (!guests.length) {
+    el.innerHTML = '<div class="empty"><div class="ei">🚫</div>Tidak ada tamu aktif</div>';
+    return;
+  }
+  el.innerHTML = guests.map(g => {
+    const extraServices = d.services.filter(s => s.guestId === g.id);
+    const extraTotal = extraServices.reduce((s, sv) => s + sv.total, 0);
+    const grandTotal = g.total + extraTotal;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--card2);border-radius:12px;border:1px solid var(--border);margin-bottom:8px;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:800;font-size:.92rem">${g.nama}</div>
+        <div style="font-size:.75rem;color:var(--sub);margin-top:2px">Kamar ${g.kamarId} · ${g.nights} malam · <span style="color:var(--accent);font-weight:700">${fmtRp(grandTotal)}</span></div>
+      </div>
+      <button class="btn btn-sm" onclick="processCheckout('${g.id}')" style="background:var(--danger);color:#fff;border-radius:8px;white-space:nowrap;flex-shrink:0">🚪 Check-out</button>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('co-search').addEventListener('input', () => renderCheckout());
+
+function processCheckout(guestId) {
+  const d = getData();
+  const guest = d.guests.find(g => g.id === guestId);
+  if (!guest) return;
+  const room = d.rooms.find(r => r.id === guest.kamarId);
+  const extraServices = d.services.filter(s => s.guestId === guestId);
+  const extraTotal = extraServices.reduce((s, sv) => s + sv.total, 0);
+  const grandTotal = guest.total + extraTotal;
+
+  // Update status
+  guest.status = 'checked-out';
+  guest.checkoutTime = new Date().toISOString();
+  if (room) { room.status = 'dirty'; delete room.guestId; }
+
+  d.transactions.push({
+    id: uid(), type: 'checkout', guestId, guestName: guest.nama,
+    kamarId: guest.kamarId, amount: grandTotal, bayar: guest.bayar,
+    date: new Date().toISOString(),
+    desc: `Check-out Kamar ${guest.kamarId} - ${guest.nights} malam + layanan`
+  });
+
+  addActivity(`🚪 Check-out: ${guest.nama} dari Kamar ${guest.kamarId}`);
+  saveData(d);
+  showToast('✅ Check-out berhasil!', 'var(--accent)');
+  renderCheckout();
+  showStruk(guest, extraServices, grandTotal);
+}
+
+// ---- Struk Modal ----
+function showStruk(guest, services, grandTotal) {
+  const now = new Date();
+  const user = getSession() || 'kasir';
+  const receiptNo = 'HK-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + Math.floor(Math.random()*9000+1000);
+
+  let serviceRows = '';
+  services.forEach(s => {
+    serviceRows += `<div class="struk-row"><span>${s.jenis} x${s.qty}</span><span>${fmtRp(s.total)}</span></div>`;
+  });
+
+  const html = `<div class="struk-wrap dark-struk">
+    <div class="struk-center">
+      <div style="font-size:1.4rem">🏨</div>
+      <div style="font-weight:900;font-size:1rem;letter-spacing:1px">HOTELKASIR PRO</div>
+      <div style="font-size:.72rem;color:var(--sub)">Sistem Kasir Hotel</div>
+      <div style="font-size:.7rem;color:var(--sub);margin-top:2px">${fmtDateTime(now.toISOString())}</div>
+      <div style="font-size:.7rem;color:var(--sub)">No: ${receiptNo}</div>
+    </div>
+    <div class="struk-line"></div>
+    <div class="struk-row"><span>Tamu</span><span style="font-weight:700">${guest.nama}</span></div>
+    <div class="struk-row"><span>KTP/ID</span><span>${guest.ktp || '-'}</span></div>
+    <div class="struk-row"><span>Kamar</span><span>${guest.kamarId}</span></div>
+    <div class="struk-row"><span>Check-in</span><span>${fmtDate(guest.inDate)}</span></div>
+    <div class="struk-row"><span>Check-out</span><span>${fmtDate(guest.outDate)}</span></div>
+    <div class="struk-row"><span>Lama Menginap</span><span>${guest.nights} malam</span></div>
+    <div class="struk-row"><span>Jumlah Tamu</span><span>${guest.jml} orang</span></div>
+    <div class="struk-line"></div>
+    <div class="struk-row"><span>Biaya Kamar</span><span>${fmtRp(guest.total)}</span></div>
+    ${serviceRows}
+    <div class="struk-line"></div>
+    <div class="struk-row" style="font-weight:900;font-size:1rem"><span>TOTAL</span><span style="color:var(--accent)">${fmtRp(grandTotal)}</span></div>
+    <div class="struk-row"><span>Metode Bayar</span><span>${guest.bayar}</span></div>
+    <div class="struk-line"></div>
+    <div class="struk-center" style="font-size:.72rem;color:var(--sub)">
+      <div>Kasir: ${user}</div>
+      <div style="margin-top:6px">Terima kasih telah menginap!</div>
+      <div>Kami berharap dapat melayani Anda kembali</div>
+    </div>
+  </div>`;
+
+  document.getElementById('strukContent').innerHTML = html;
+  document.getElementById('strukModal').classList.add('show');
+}
+
+document.getElementById('closeStruk').addEventListener('click', () => document.getElementById('strukModal').classList.remove('show'));
+document.getElementById('closeStruk2').addEventListener('click', () => document.getElementById('strukModal').classList.remove('show'));
+document.getElementById('strukModal').addEventListener('click', e => { if(e.target === document.getElementById('strukModal')) document.getElementById('strukModal').classList.remove('show'); });
+
+document.getElementById('printStrukBtn').addEventListener('click', () => {
+  const content = document.getElementById('strukContent').innerHTML;
+  const win = window.open('', '_blank', 'width=400,height=600');
+  win.document.write(`<!DOCTYPE html><html><head><title>Struk</title>
+  <style>body{font-family:'Courier New',monospace;font-size:12px;padding:16px;background:#fff;color:#111}
+  .struk-row{display:flex;justify-content:space-between;margin:3px 0}
+  .struk-center{text-align:center}.struk-line{border-top:1px dashed #999;margin:8px 0}
+  .dark-struk{background:#fff;color:#111}
+  .badge{display:none}
+  </style></head><body>${content}</body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => { win.print(); }, 400);
+});
+
+// ---- Kamar Management ----
+function renderKamar() {
+  const d = getData();
+  const grid = document.getElementById('roomGrid');
+  grid.innerHTML = d.rooms.map(r => {
+    const cls = r.status === 'occupied' ? 'occupied' : r.status === 'dirty' ? 'dirty' : 'available';
+    const sc  = r.status === 'occupied' ? 'status-occupied' : r.status === 'dirty' ? 'status-dirty' : 'status-available';
+    const sl  = r.status === 'occupied' ? 'Terisi' : r.status === 'dirty' ? 'Kotor' : 'Kosong';
+    const guest = r.guestId ? d.guests.find(g => g.id === r.guestId) : null;
+    let actions = '';
+    if (r.status === 'dirty') {
+      actions = `<button class="btn btn-sm btn-success" style="margin-top:6px;width:100%" onclick="setRoomAvailable('${r.id}')">✅ Tandai Bersih</button>`;
+    }
+    return `<div class="room-card ${cls}" style="cursor:default">
+      <div class="room-num">${r.id}</div>
+      <div class="room-type">${r.type}</div>
+      <div class="room-price">${fmtRp(r.price)}</div>
+      <div class="room-status ${sc}">${sl}</div>
+      ${guest ? `<div style="font-size:.62rem;color:var(--sub);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${guest.nama}</div>` : ''}
+      ${actions}
+    </div>`;
+  }).join('');
+}
+
+function setRoomAvailable(roomId) {
+  const d = getData();
+  const room = d.rooms.find(r => r.id === roomId);
+  if (room) { room.status = 'available'; saveData(d); renderKamar(); showToast('✅ Kamar ' + roomId + ' siap digunakan', 'var(--accent)'); addActivity('🧹 Kamar ' + roomId + ' ditandai bersih'); }
+}
+
+// ---- Tamu List ----
+function renderTamu(q) {
+  const d = getData();
+  const search = q !== undefined ? q : (document.getElementById('tamu-search').value || '').toLowerCase();
+  let guests = d.guests.filter(g => g.status === 'active');
+  if (search) guests = guests.filter(g => g.nama.toLowerCase().includes(search));
+  const el = document.getElementById('tamuList');
+  if (!guests.length) {
+    el.innerHTML = '<div class="empty"><div class="ei">🚫</div>Tidak ada tamu aktif</div>';
+    return;
+  }
+  el.innerHTML = guests.map(g => {
+    const extraServices = d.services.filter(s => s.guestId === g.id);
+    const extraTotal = extraServices.reduce((s, sv) => s + sv.total, 0);
+    return `<div class="tamu-item">
+      <div class="tamu-avatar">${g.nama.charAt(0).toUpperCase()}</div>
+      <div class="tamu-info">
+        <div class="tamu-name">${g.nama}</div>
+        <div class="tamu-detail">📞 ${g.hp || '-'} · 👤 ${g.jml} tamu · ${fmtDate(g.inDate)} → ${fmtDate(g.outDate)}</div>
+        <div class="tamu-detail" style="margin-top:3px">
+          <span class="badge badge-purple">Kamar ${g.kamarId}</span>
+          <span class="badge badge-green" style="margin-left:4px">${fmtRp(g.total + extraTotal)}</span>
+          <span class="badge badge-yellow" style="margin-left:4px">${g.bayar}</span>
+        </div>
+      </div>
+      <div class="tamu-actions">
+        <button class="btn btn-sm btn-outline" onclick="showTamuDetail('${g.id}')">👁️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('tamu-search').addEventListener('input', e => renderTamu(e.target.value.toLowerCase()));
+
+function showTamuDetail(guestId) {
+  const d = getData();
+  const g = d.guests.find(x => x.id === guestId);
+  if (!g) return;
+  const extraServices = d.services.filter(s => s.guestId === guestId);
+  const extraTotal = extraServices.reduce((s, sv) => s + sv.total, 0);
+  const grandTotal = g.total + extraTotal;
+  let svcHtml = extraServices.length ? extraServices.map(s =>
+    `<div class="struk-row" style="padding:4px 0;border-bottom:1px solid var(--border)">
+      <span>${s.jenis} x${s.qty}</span><span>${fmtRp(s.total)}</span>
+    </div>`).join('') : '<div style="color:var(--sub);font-size:.8rem">Tidak ada layanan tambahan</div>';
+
+  document.getElementById('tamuModalContent').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div class="tamu-avatar" style="width:56px;height:56px;font-size:1.4rem">${g.nama.charAt(0).toUpperCase()}</div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:900">${g.nama}</div>
+        <div style="font-size:.8rem;color:var(--sub)">${g.ktp || 'KTP tidak dicatat'}</div>
+        <div style="font-size:.8rem;color:var(--sub)">📞 ${g.hp || '-'}</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-body" style="padding:12px">
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Kamar</span><span class="badge badge-purple">No. ${g.kamarId}</span></div>
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Check-in</span><span>${fmtDate(g.inDate)}</span></div>
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Check-out</span><span>${fmtDate(g.outDate)}</span></div>
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Lama</span><span>${g.nights} malam</span></div>
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Jumlah Tamu</span><span>${g.jml} orang</span></div>
+        <div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Metode Bayar</span><span>${g.bayar}</span></div>
+        ${g.note ? `<div class="struk-row" style="padding:4px 0"><span style="color:var(--sub)">Catatan</span><span style="text-align:right;max-width:60%">${g.note}</span></div>` : ''}
+      </div>
+    </div>
+    <div style="font-size:.75rem;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Layanan Tambahan</div>
+    ${svcHtml}
+    <div style="margin-top:12px;padding:12px;background:var(--card2);border-radius:10px">
+      <div class="struk-row"><span style="font-weight:700">Biaya Kamar</span><span>${fmtRp(g.total)}</span></div>
+      <div class="struk-row"><span style="font-weight:700">Layanan</span><span>${fmtRp(extraTotal)}</span></div>
+      <div class="struk-row" style="font-size:1rem;font-weight:900;margin-top:6px"><span>TOTAL</span><span style="color:var(--accent)">${fmtRp(grandTotal)}</span></div>
+    </div>`;
+  document.getElementById('tamuModal').classList.add('show');
+}
+
+document.getElementById('closeTamuModal').addEventListener('click', () => document.getElementById('tamuModal').classList.remove('show'));
+document.getElementById('tamuModal').addEventListener('click', e => { if(e.target === document.getElementById('tamuModal')) document.getElementById('tamuModal').classList.remove('show'); });
+
+// ---- Transaksi ----
+let trxFilter = 'all';
+function renderTransaksi(filter) {
+  if (filter) trxFilter = filter;
+  const d = getData();
+  let trxs = [...d.transactions].reverse();
+  if (trxFilter !== 'all') trxs = trxs.filter(t => t.type === trxFilter);
+
+  // Update filter buttons
+  ['all','checkin','checkout','layanan'].forEach(f => {
+    const btn = document.getElementById('trx-' + f);
+    if (btn) btn.className = 'btn btn-sm ' + (trxFilter === f ? 'btn-primary' : 'btn-outline');
+  });
+
+  const el = document.getElementById('trxList');
+  if (!trxs.length) {
+    el.innerHTML = '<div class="empty"><div class="ei">📭</div>Belum ada transaksi</div>';
+    return;
+  }
+  const icons = { checkin: '🛎️', checkout: '🚪', layanan: '🍽️' };
+  const colors = { checkin: 'rgba(99,102,241,.15)', checkout: 'rgba(16,185,129,.15)', layanan: 'rgba(245,158,11,.15)' };
+  el.innerHTML = trxs.map(t => `
+    <div class="trx-item">
+      <div class="trx-ico" style="background:${colors[t.type]||'var(--card2)'}">${icons[t.type]||'💳'}</div>
+      <div class="trx-info">
+        <div class="trx-name">${t.desc || t.type}</div>
+        <div class="trx-date">${fmtDateTime(t.date)} · ${t.bayar || '-'} · ${t.guestName || ''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <div class="trx-amt" style="color:var(--accent)">${fmtRp(t.amount)}</div>
+        <button onclick="deleteTrx('${t.id}')" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:.9rem;padding:4px;border-radius:6px;line-height:1" title="Hapus">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('trx-hapus-semua').addEventListener('click', () => {
+  if (!confirm('Hapus semua riwayat transaksi? Tindakan ini tidak bisa dibatalkan.')) return;
+  const d = getData();
+  d.transactions = [];
+  saveData(d);
+  renderTransaksi(trxFilter);
+  showToast('🗑️ Semua transaksi dihapus', 'var(--danger)');
+});
+
+function deleteTrx(id) {
+  const d = getData();
+  d.transactions = d.transactions.filter(t => t.id !== id);
+  saveData(d);
+  renderTransaksi(trxFilter);
+  showToast('Transaksi dihapus', 'var(--danger)');
+}
+
+document.getElementById('trx-all').addEventListener('click', () => renderTransaksi('all'));
+document.getElementById('trx-checkin').addEventListener('click', () => renderTransaksi('checkin'));
+document.getElementById('trx-checkout').addEventListener('click', () => renderTransaksi('checkout'));
+document.getElementById('trx-layanan').addEventListener('click', () => renderTransaksi('layanan'));
+
+// ---- Layanan Tambahan ----
+function renderLayanan() {
+  const d = getData();
+  const sel = document.getElementById('lay-tamu');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">-- Pilih Tamu --</option>';
+  d.guests.filter(g => g.status === 'active').forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g.id;
+    opt.textContent = `${g.nama} - Kamar ${g.kamarId}`;
+    sel.appendChild(opt);
+  });
+  if (prev) sel.value = prev;
+
+  // Auto-fill price from service type
+  const jenisEl = document.getElementById('lay-jenis');
+  const hargaEl = document.getElementById('lay-harga');
+  const opt = jenisEl.options[jenisEl.selectedIndex];
+  if (opt && opt.dataset.price) hargaEl.value = opt.dataset.price;
+
+  // Render active services
+  const el = document.getElementById('layananList');
+  const services = d.services.filter(s => {
+    const g = d.guests.find(x => x.id === s.guestId);
+    return g && g.status === 'active';
+  });
+  if (!services.length) {
+    el.innerHTML = '<div class="empty"><div class="ei">🍽️</div>Belum ada layanan tambahan</div>';
+    return;
+  }
+  el.innerHTML = services.map(s => {
+    const g = d.guests.find(x => x.id === s.guestId);
+    return `<div class="trx-item">
+      <div class="trx-ico" style="background:rgba(245,158,11,.15)">🍽️</div>
+      <div class="trx-info">
+        <div class="trx-name">${s.jenis} x${s.qty} ${s.ket ? '· ' + s.ket : ''}</div>
+        <div class="trx-date">${g ? g.nama + ' - Kamar ' + g.kamarId : ''} · ${fmtDateTime(s.date)}</div>
+      </div>
+      <div class="trx-amt" style="color:var(--warn)">${fmtRp(s.total)}</div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('lay-jenis').addEventListener('change', function() {
+  const opt = this.options[this.selectedIndex];
+  if (opt && opt.dataset.price) document.getElementById('lay-harga').value = opt.dataset.price;
+});
+
+document.getElementById('laySaveBtn').addEventListener('click', () => {
+  const guestId = document.getElementById('lay-tamu').value;
+  const jenis   = document.getElementById('lay-jenis').value;
+  const qty     = parseInt(document.getElementById('lay-qty').value) || 1;
+  const harga   = parseInt(document.getElementById('lay-harga').value) || 0;
+  const ket     = document.getElementById('lay-ket').value.trim();
+
+  if (!guestId) { showToast('⚠️ Pilih tamu terlebih dahulu!', 'var(--danger)'); return; }
+  if (!harga)   { showToast('⚠️ Harga layanan wajib diisi!', 'var(--danger)'); return; }
+
+  const d = getData();
+  const guest = d.guests.find(g => g.id === guestId);
+  if (!guest) return;
+
+  const total = qty * harga;
+  const svc = { id: uid(), guestId, guestName: guest.nama, jenis, qty, harga, total, ket, date: new Date().toISOString() };
+  d.services.push(svc);
+  d.transactions.push({ id: uid(), type: 'layanan', guestId, guestName: guest.nama, kamarId: guest.kamarId, amount: total, bayar: guest.bayar, date: new Date().toISOString(), desc: `${jenis} x${qty} - ${guest.nama} (Kamar ${guest.kamarId})` });
+
+  addActivity(`🍽️ Layanan: ${jenis} x${qty} untuk ${guest.nama} (Kamar ${guest.kamarId})`);
+  saveData(d);
+  showToast('✅ Layanan berhasil ditambahkan!', 'var(--accent)');
+  document.getElementById('lay-qty').value = '1';
+  document.getElementById('lay-ket').value = '';
+  renderLayanan();
+});
+
+// ---- Init App ----
+function initApp() {
+  renderDashboard();
+  renderCheckinForm();
+}
+
+// ---- Boot ----
+(function boot() {
+  const user = getSession();
+  if (user) {
+    showApp(user);
+  } else {
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('appPage').style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>
